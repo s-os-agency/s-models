@@ -13,7 +13,7 @@ S/Omni packages one pinned Qwen2.5-Omni model and a local inference service so e
 - [Runtime guide](s-agency/model-assets/runtime/README.md) — installation, local worker, client and operation.
 - [Pinned model manifest](s-agency/model-assets/registry/omni-model.lock.json) — exact upstream revision, license, weight distribution and integrity information.
 - [Model download and provenance](s-agency/model-assets/runtime/PROVENANCE.json) — distribution evidence and release location.
-- [Published model weights](https://github.com/s-os-agency/s-omni-model/releases/tag/qwen2.5-omni-7b-ae9e169-weights-v1) — 22,379,295,753 bytes in the recorded release distribution.
+- [Published model weights](https://github.com/s-os-agency/s-agent-passport/releases/tag/qwen2.5-omni-7b-ae9e169-weights-v1) — 22,379,295,753 bytes in the recorded release distribution.
 - [Server](s-agency/model-assets/runtime/serve.py) and [JavaScript resource client](s-agency/model-assets/runtime/client.mjs).
 
 **Current delivery:** the pinned model files were distributed and checksum-verified. The Python worker and resource client are present. A live GPU inference endpoint and production Builder88 / Workspace88 connections are not yet established by the recorded evidence. The underlying model is not an image or video generator.
