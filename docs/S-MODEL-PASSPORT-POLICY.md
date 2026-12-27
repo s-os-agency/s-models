@@ -47,7 +47,7 @@ A Model Passport does **not**:
 - break or rebind an existing integration
 - imply that the project owns the underlying provider model
 
-Operational authority remains governed by the relevant Agent Passport, Gatekeeper policy, runtime permissions, and provider integration.
+Operational access uses actual runtime permissions and provider integration. The optional Agent Passport is independent of model execution and does not impose conditions on other project delivery.
 
 ## Required record fields
 
