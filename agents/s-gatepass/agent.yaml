@@ -1,10 +1,10 @@
 apiVersion: s.agency/v1
 kind: Agent
 metadata:
-  name: GatePass
+  name: S/Agent_passport
   slug: s-gatepass
   owner: Seif Alsoub
-  description: Secure authorization broker for Passport-bound agents.
+  description: Legacy standalone S/Agent_passport reference; not a routine dependency of Omni or other products.
   labels:
     family: owner
     role: access-broker
@@ -14,15 +14,15 @@ spec:
     ownerBinding: required
     denyByDefault: true
   purpose:
-    - Verify an agent Passport before any protected gate is used.
-    - Match the request to an owner-approved gate policy.
+    - Verify an agent Passport only for a protected access request within this standalone project.
+    - Match the request to an existing scoped access policy.
     - Obtain credentials through an Apple-device user-presence adapter.
     - Inject credentials into the target session without disclosing secret material.
-    - Return a short-lived gate pass and an append-only receipt.
+    - Return a short-lived session capability and an append-only receipt.
   prohibited:
     - Reveal, print, log, export, or send passwords, passkeys, recovery keys, or OTP seeds.
     - Store Apple Account credentials or Apple recovery material.
-    - Grant a scope not explicitly listed in the gate policy.
+    - Grant a scope not explicitly listed in the access policy.
     - Reuse a pass for another agent, service, action, or environment.
     - Bypass a required owner-presence or biometric approval.
   inputs:
