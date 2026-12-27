@@ -36,7 +36,7 @@ Create the smallest valid, traceable Passport that lets an agent operate across 
 - family name and upstream lineage metadata
 - runtime and public-key binding
 - approved capabilities, scopes, environments, and integration bindings
-- approval rules and Gatekeeper compatibility
+- scope and standalone access-service compatibility
 - issue time, expiry, status, schema version, and issuer signature
 - evidence references and append-only event reference
 
@@ -51,7 +51,7 @@ The Passport is the portable identity, authority, and evidence layer. Keep an ex
 - `renew`: retain the same subject identity and append a new signed version.
 - `amend`: change only supported fields, record the basis, and revoke superseded grants when necessary.
 - `suspend`: block new use immediately while preserving evidence and history.
-- `revoke`: invalidate active capabilities and notify bound Gatekeepers or integrations.
+- `revoke`: invalidate active capabilities and notify bound access services or integrations.
 - Never rewrite or delete prior issuance events. Current state is derived from the event history.
 
 ## Result states
