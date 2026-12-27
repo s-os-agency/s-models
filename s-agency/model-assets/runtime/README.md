@@ -35,14 +35,17 @@ share one weight release and can reuse one installation on a common host.
   memory requirement may be higher. Shorten inputs if capacity is insufficient.
 - One shared GPU process. Existing CPU services and Cloudflare Workers call it
   through the client; they do not load this model themselves.
-- Existing owner-authorized Passport scope, HTTPS gateway authentication,
-  revocation, rate limits, and request size limits before remote access.
+- Local model loading and loopback inference are independent of S/Agent Passport
+  and S/GatePass. For remote access, use the existing authenticated HTTPS gateway
+  with its authorized identity, model scope, revocation, rate limits, and request
+  size controls. The credential broker is a separate Passport component, not a
+  required installation step for the model.
 
 The actual weight transfer completed in GitHub Actions and every asset was
 downloaded back from GitHub with matching SHA-256 before publication. The existing
 VPS SSH route timed out before host commands could run, so GPU deployment remains
 unverified. No GPU was rented, no credentials were created and no production
-routes were changed. Existing activation rules and access rights remain in force.
+routes were changed. Existing access rights remain in force.
 
 ## Download once on the selected host
 
@@ -71,12 +74,10 @@ a complete lockfile. Host compatibility and inference remain unverified here.
 python serve.py --receipt /srv/s-omni/download.json
 ```
 
-It binds **127.0.0.1:8091 only**. There is no public bind option, no new authentication
-secret, and no bypass of Passport. An existing approved gateway on the same host
-must enforce identity, allowed model scope, revocation and rate limits before
-forwarding external requests. Do not publish this raw loopback service directly.
-Put it behind that gateway only after the real target and existing access controls
-have been verified. Use one process per model copy.
+It binds **127.0.0.1:8091 only**. Local inference requires no GatePass or Apple
+Passwords setup. An existing authenticated gateway on the same host enforces
+identity, allowed model scope, revocation and rate limits for external requests.
+Do not expose the raw loopback service publicly. Use one process per model copy.
 
 Startup verifies every downloaded file against the receipt, then loads the local
 snapshot with `trust_remote_code=False` and safetensors. The official auxiliary
