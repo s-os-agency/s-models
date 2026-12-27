@@ -58,7 +58,7 @@ Use one of these states:
 
 ## Relationship to agents
 
-A model can serve one or many agents. Agent authority is governed separately by `S-PASS-*`, Gatekeeper, runtime permissions, and provider policy. Registering a model must not activate an agent or expand an agent's permissions.
+A model can serve one or many agents. Model registration is descriptive and is not a prerequisite for Omni inference or ordinary project delivery. Agent access is determined separately by the actual runtime and provider permissions; registration does not expand them.
 
 ## Result
 
