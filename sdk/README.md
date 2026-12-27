@@ -12,7 +12,7 @@ Canonical payload:
 
 `METHOD\nPATH_WITHOUT_QUERY\nTIMESTAMP\nJSON_BODY`
 
-Recommended gates:
+Optional service scopes:
 
 - Premium context stream: `premium_context`
 - University course generation: `course_generate`
