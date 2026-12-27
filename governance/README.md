@@ -1,5 +1,7 @@
 # Governed Delegation Control Plane
 
+**Historical scope:** this is the standalone S/Agent_passport project's identity and authorization design. It is not a dependency or operating rule for S/Omni or unrelated products. Existing actual permission behavior is unchanged.
+
 Passport scales by issuing **bounded authority**, not generic access. An agent is free to act within its approved authority envelope; a gate intervenes when it crosses an authority boundary.
 
 > No agent enters the system without an owner, a purpose, an expiry, and a revocation path.
