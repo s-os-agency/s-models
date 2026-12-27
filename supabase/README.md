@@ -11,9 +11,9 @@ This directory is the deployment record for the Agency Supabase project. It exte
 | `passport_authority_controls` | Current authority envelope and effective quarantine/suspension state |
 | `passport_authority_events` | Append-only lifecycle/control history |
 | `passport_decision_receipts` | Existing hash-linked action decisions; now immutable |
-| `passport-gate` Edge Function | Server-only gate evaluator and receipt writer |
+| `passport-gate` Edge Function | Server-only access evaluator and receipt writer |
 
-## Gate contract
+## Access service contract
 
 `POST /functions/v1/passport-gate` requires a **service-role JWT**. It is not callable by a browser or agent directly.
 
@@ -34,7 +34,7 @@ The function reads the existing Passport registry and live authority control rec
 - No envelope, a non-active passport, expiry, quarantine, or scope/purpose mismatch produces a denial.
 - Yellow requires `secondary_validation: true`.
 - Red always returns `require_owner_approval`; a trusted approval workflow must be added before it can become allow.
-- Use only a server-held service-role key to call the gate. Do not expose it to the portal.
+- Use only a server-held service-role key to call the access service. Do not expose it to the portal.
 
 ## Deployment
 
