@@ -3,7 +3,9 @@ name: passport-issuer
 description: Issue, renew, amend, suspend, or revoke an Agent Passport end to end when a person, agent, or orchestrator requests one. Use for Passport onboarding and lifecycle work; a request starts processing but does not itself prove authorization.
 ---
 
-# Passport Issuer
+# S/Agent_passport — Issuer (standalone project reference)
+
+This skill applies only to the optional S/Agent_passport project, not to normal model operation, connector use, or worker activation in unrelated projects. Do not invoke it unless work expressly concerns that independent product.
 
 Create the smallest valid, traceable Passport that lets an agent operate across platforms without replacing integrations already built into those platforms.
 
