@@ -1,51 +1,35 @@
-# Agent Passport
+# S/Omni
 
-**Owner controlled. Calibrated. Accountable.**
+**Shared multimodal intelligence for S/Agency.**
 
-Agent Passport gives an agent a scoped identity: who issued it, what it can do, when it expires, and whether it remains active. This repository contains the Passport web product, a demonstration, and the GatePass policy specification.
+S/Omni packages one pinned Qwen2.5-Omni model and a local inference service so existing products can reuse the same model rather than installing separate copies.
 
-The passport scales through **verifiable delegation**: every agent, capability, chain, and action must inherit a bounded, attributable, revocable authority trail from root policy. Routine actions proceed automatically inside the approved envelope; new classes of authority are escalated at the gate.
+| Model | Input | Output |
+|---|---|---|
+| Qwen2.5-Omni-7B | Text, image, audio, video | Text and speech |
 
-## What is here
+## Model and runtime
 
-- **Landing** (`/`): product overview.
-- **Owner portal** (`/portal`): request passports, manage the owner's vault, and export issued passports.
-- **Approval desk** (`/admin`): administrator review and revocation.
-- **Interactive demo** (`/demo`): illustrates issuance and gate decisions; demo behavior is not a live authorization decision.
-- **GatePass** (`agents/s-gatepass/`): policy and schema for an access broker. See its [README](agents/s-gatepass/README.md) for the boundary and activation requirements.
-- **Governed delegation** (`governance/`): the canonical authority envelope, execution-lane policy, system evaluator, and decision-receipt contract. Start at [governance/README.md](governance/README.md).
+- [Runtime guide](s-agency/model-assets/runtime/README.md) — installation, local worker, client and operation.
+- [Pinned model manifest](s-agency/model-assets/registry/omni-model.lock.json) — exact upstream revision, license, weight distribution and integrity information.
+- [Model download and provenance](s-agency/model-assets/runtime/PROVENANCE.json) — distribution evidence and release location.
+- [Published model weights](https://github.com/s-os-agency/s-omni-model/releases/tag/qwen2.5-omni-7b-ae9e169-weights-v1) — 22,379,295,753 bytes in the recorded release distribution.
+- [Server](s-agency/model-assets/runtime/serve.py) and [JavaScript resource client](s-agency/model-assets/runtime/client.mjs).
 
-The web app uses React, Vite, tRPC, Express, Drizzle, and MySQL. Its web issuance and vault implementation lives in `server/passport.ts`, `server/passportDb.ts`, and `server/routers.ts`. The Python Passport package and the Supabase `public.agent_passports` registry described in project notes are separate components; this web app's Drizzle tables are not automatically the same registry.
+**Current delivery:** the pinned model files were distributed and checksum-verified. The Python worker and resource client are present. A live GPU inference endpoint and production Builder88 / Workspace88 connections are not yet established by the recorded evidence. The underlying model is not an image or video generator.
 
-## Local development
+## Start using the model
 
-Requirements: Node.js, pnpm, a MySQL database, and the application authentication configuration.
+Use the [runtime guide](s-agency/model-assets/runtime/README.md) for the existing host and installer. It describes how to load the model, start the private local inference worker, and call the service. The worker binds to loopback; remote clients use the existing authenticated gateway.
 
-```bash
-pnpm install
-pnpm check
-pnpm test
-pnpm dev
-```
+S/Omni is an inference component, not an access-approval service. Local model loading and inference do not depend on GatePass, Apple Passwords, or a Passport web application. Existing remote access controls remain in effect at the gateway for protected resources; ordinary authorized operation does not introduce another approval step.
 
-Provide the required environment variables through your local deployment configuration. Review `server/_core/env.ts` and `drizzle.config.ts` for the current names before starting; keep keys, database credentials, and vault contents out of commits. Run `pnpm db:push` only against a database you intend to migrate.
+## Related product: S/Agent Passport
 
-## Passport flow
-
-1. The owner submits an agent name, type, purpose, requested tools, and optional expiry.
-2. An administrator reviews the request. Approval issues a passport with an ID, capabilities, permission flags, source history, checksum, and issuer signature.
-3. The owner can view and export issued records. An administrator can revoke them.
-4. A relying gate must check current registry status, expiry, signature, and required capabilities and permissions at the point of use. A downloadable passport alone does not grant access.
-5. The gate evaluates the current authority envelope: Green actions proceed, Yellow actions need independent validation, and Red actions require explicit owner approval. Every decision emits a hash-linked receipt.
-
-The web issuer uses an HMAC signature derived from its server secret; the separate Python package described in project notes supports Ed25519. Verify against the correct issuer and do not treat these signature schemes as interchangeable.
-
-## Security and operating boundaries
-
-Never commit secrets, credential exports, bearer tokens, recovery material, or real gate registry data. The example GatePass registry is illustrative. Public repository code does not imply that any gate, Supabase integration, server service, or deployment is active.
+Agent Passport manages agent identity and delegated access. Its GatePass component belongs to the [existing Agent Passport server repository](https://github.com/s-os-agency/s-agent-passport-server/tree/main/agents/s-gatepass). The historical Passport web application and policy files remain in this repository's history and source tree for compatibility and continuity; they are not S/Omni's inference startup flow. [Historical Passport documentation](https://github.com/s-os-agency/s-omni-model/blob/13a3997722c93f9f0a25607406a28c95bb8be67c/README.md).
 
 ## License
 
-[License Version 1.0](LICENSE). Internal evaluation and modification are permitted under its conditions; public forks, redistribution, hosted distribution, and commercial use require prior written permission.
+S/Agency project code: [S/License 1.0](LICENSE). Third-party components retain their own licenses. The upstream [Qwen model](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/tree/ae9e1690543ffd5c0221dc27f79834d0294cba00) is distributed under Apache-2.0.
 
-Owned and maintained by the project maintainers.
+S/Agency · Model infrastructure
