@@ -72,7 +72,7 @@ export default function AdminDesk() {
       utils.admin.allPassports.invalidate();
       setRevokeFor(null);
       setRevokeReason("");
-      toast("Passport REVOKED.", { description: "Every gate refuses it from this moment." });
+      toast("Passport REVOKED.", { description: "Participating access services reject this revoked credential." });
     },
     onError: (e) => toast.error(e.message),
   });
@@ -85,7 +85,7 @@ export default function AdminDesk() {
   const toolLabel = (id: string) => toolsQ.data?.find((t) => t.id === id)?.label ?? id;
   const toolSensitive = (id: string) => !!toolsQ.data?.find((t) => t.id === id)?.sensitive;
 
-  /* ===== gates ===== */
+  /* ===== access options ===== */
   if (loading) {
     return (
       <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
@@ -393,7 +393,7 @@ export default function AdminDesk() {
           <DialogHeader>
             <DialogTitle className="font-display uppercase tracking-tight">Revoke passport</DialogTitle>
             <DialogDescription className="font-mono text-[13px]">
-              Revocation is terminal. Every gate refuses this credential immediately.
+              Revocation is terminal. Participating services reject the revoked credential.
             </DialogDescription>
           </DialogHeader>
           <Input
