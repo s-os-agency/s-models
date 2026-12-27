@@ -60,8 +60,8 @@ const BENEFITS = [
   },
   {
     icon: StampIcon,
-    title: "A real approval gate",
-    body: "Every application lands at the approval desk. A human stamps APPROVED or DENIED before any credential exists.",
+    title: "Scoped credential issuance",
+    body: "Credential issuance follows the access policy for the selected service. Ordinary project work is independent of Passport.",
   },
   {
     icon: FileDown,
@@ -71,7 +71,7 @@ const BENEFITS = [
   {
     icon: ShieldCheck,
     title: "Verifiable, revocable",
-    body: "Checksummed identity core, issuer signature, TTL expiry, and one-click revocation that every gate respects instantly.",
+    body: "Checksummed identity core, issuer signature, TTL expiry, and one-click revocation that every participating access service respects.",
   },
   {
     icon: Lock,
@@ -93,8 +93,8 @@ const STEPS = [
   },
   {
     n: "03",
-    title: "Clear the gate",
-    body: "The approval desk inspects your application and stamps it. Approved passports are minted, signed, and ready to download.",
+    title: "Receive the credential",
+    body: "The credential issuer handles access requests, then issues and signs eligible passports.",
   },
 ];
 
@@ -107,7 +107,7 @@ const SECURITY = [
   {
     icon: ScanLine,
     title: "Checksummed identity core",
-    body: "The passport's identity fields are hashed at minting. Alter one byte anywhere and every gate refuses the document.",
+    body: "The passport's identity fields are hashed at minting. Alter one byte anywhere and signature validation rejects the document.",
   },
   {
     icon: Fingerprint,
@@ -132,7 +132,7 @@ const FAQS = [
   },
   {
     q: "What happens when I revoke a passport?",
-    a: "Its status flips to REVOKED at the registry instantly. Every gate that validates handoffs will refuse it from that moment — no redeployment or key rotation needed.",
+    a: "Its status flips to REVOKED at the registry instantly. Each participating service that validates handoffs will refuse it from that moment — no redeployment or key rotation needed.",
   },
   {
     q: "Can an agent escalate its own privileges?",
@@ -238,7 +238,7 @@ export default function Landing() {
                     variant="outline"
                     className="btn-press font-mono tracking-widest uppercase text-xs rounded-[3px] h-12 px-6 border-primary/50 text-primary hover:bg-primary/10"
                   >
-                    Watch the gate inspect
+                    Watch credential validation
                   </Button>
                 </Link>
               </div>
@@ -371,7 +371,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <MrzStrip text="P<SPASS<<VAULT<SEALED<<<TOOLS<SCOPED<<<GATE<STAMPED<<<PASSPORT<MINTED<SIGNED<REVOCABLE<<<" />
+      <MrzStrip text="P<SPASS<<VAULT<SEALED<<<TOOLS<SCOPED<<<ACCESS<SCOPED<<<PASSPORT<MINTED<SIGNED<REVOCABLE<<<" />
 
       {/* ================= BENEFITS ================= */}
       <section id="benefits" className="py-20 sm:py-28">
@@ -434,7 +434,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <MrzStrip text="P<SPASS<<AES256GCM<<<CHECKSUM<CORE<<<BIOMETRIC<LOCK<<<HUMAN<GATE<<<INSTANT<REVOKE<<<<<<<<" />
+      <MrzStrip text="P<SPASS<<AES256GCM<<<CHECKSUM<CORE<<<BIOMETRIC<LOCK<<<OWNER<CONTROL<<<INSTANT<REVOKE<<<<<<<<" />
 
       {/* ================= FAQ ================= */}
       <section id="faq" className="py-20 sm:py-28">
