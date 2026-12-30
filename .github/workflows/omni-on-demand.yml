@@ -1,4 +1,5 @@
 name: Omni on-demand runner challenge
+run-name: Omni · ${{ inputs.request_kind || github.event.client_payload.request_kind || 'smoke' }} · ${{ inputs.request_id || github.event.client_payload.request_id || github.run_id }}
 on:
   workflow_dispatch:
     inputs:
@@ -6,13 +7,14 @@ on:
         description: Synthetic pilot request (never submit confidential data)
         required: false
         type: choice
-        options: [smoke, arithmetic, arabic]
+        options: [smoke, arithmetic, arabic, route, summary, extract]
         default: smoke
+      request_id:
+        description: Non-sensitive correlation ID only
+        required: false
+        type: string
   repository_dispatch:
     types: [omni.request]
-  push:
-    branches: [main]
-    paths: ['.github/workflows/omni-on-demand.yml']
 permissions:
   contents: read
 concurrency:
@@ -24,6 +26,7 @@ jobs:
     timeout-minutes: 25
     env:
       REQUEST_KIND: ${{ inputs.request_kind || github.event.client_payload.request_kind || 'smoke' }}
+      REQUEST_ID: ${{ inputs.request_id || github.event.client_payload.request_id || github.run_id }}
       MODEL_URL: https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF/resolve/89b785438c8901d4635e42f50480ba5985a1bbf1/Qwen2.5-Omni-7B-Q4_K_M.gguf
       MODEL_SHA256: 09883dff531dc56923a041c9c99c7c779e26ffde32caa83adeeb7502ec3b50fe
       ENGINE_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13842/llama-b13842-bin-ubuntu-x64.tar.gz
@@ -79,10 +82,10 @@ jobs:
               time.sleep(1)
           if not ready: raise RuntimeError('Omni did not become ready before deadline')
           load_seconds=time.monotonic()-start
-          choices={'smoke':'What is artificial intelligence? Answer in one short sentence.','arithmetic':'What is 2 + 2? Answer in one word.','arabic':'مرحبا، اكتب تحية عربية قصيرة.'}
+          choices={'smoke':'What is artificial intelligence? Answer in one short sentence.','arithmetic':'What is 2 + 2? Answer in one word.','arabic':'مرحبا، اكتب تحية عربية قصيرة.','route':'A customer wants a landing page with animation. Choose one team only: Builder88, DoneAI, S/University. Respond with the team name and a brief reason.','summary':'Summarize in one sentence: A fictional customer wants a landing page ready in seven days, with two languages and a 750 AED budget. They want to review the first draft on day three.','extract':'Extract JSON with task, owner, and deadline only: Mina must send the draft website to the reviewer by 10 January 2027 at 3 PM Dubai time.'}
           kind=os.environ.get('REQUEST_KIND','smoke')
           if kind not in choices: raise ValueError('Unsupported pilot request kind')
-          body={'model':'omni','messages':[{'role':'user','content':choices[kind]}],'max_tokens':32,'temperature':0}
+          body={'model':'omni','messages':[{'role':'user','content':choices[kind]}],'max_tokens':96,'temperature':0}
           req=urllib.request.Request('http://127.0.0.1:8080/v1/chat/completions',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
           start=time.monotonic()
           with urllib.request.urlopen(req,timeout=300) as r: result=json.load(r)
@@ -90,10 +93,17 @@ jobs:
           answer=result['choices'][0]['message']['content'].strip()
           if not answer: raise RuntimeError('Empty response')
           receipt=json.load(open('receipt.json'))
-          receipt.update({'status':'inference_succeeded','model':'ggml-org/Qwen2.5-Omni-7B-GGUF','revision':'89b785438c8901d4635e42f50480ba5985a1bbf1','model_bytes':4683072384,'sha256':os.environ['MODEL_SHA256'],'request_kind':kind,'synthetic_prompt':choices[kind],'answer':answer,'download_seconds':int(os.environ['DOWNLOAD_SECONDS']),'load_seconds':round(load_seconds,2),'inference_seconds':round(inference_seconds,2),'total_seconds':round(time.time()-receipt['started_at_unix'],2),'runner_shutdown':'on step exit'})
+          receipt.update({'status':'inference_succeeded','model':'ggml-org/Qwen2.5-Omni-7B-GGUF','revision':'89b785438c8901d4635e42f50480ba5985a1bbf1','model_bytes':4683072384,'sha256':os.environ['MODEL_SHA256'],'request_kind':kind,'request_id':os.environ['REQUEST_ID'],'synthetic_prompt':choices[kind],'answer':answer,'download_seconds':int(os.environ['DOWNLOAD_SECONDS']),'load_seconds':round(load_seconds,2),'inference_seconds':round(inference_seconds,2),'total_seconds':round(time.time()-receipt['started_at_unix'],2),'runner_shutdown':'on step exit'})
           json.dump(receipt,open('receipt.json','w'),ensure_ascii=False,indent=2)
           print(json.dumps(receipt,ensure_ascii=False,indent=2))
           PY
+      - name: Write run summary
+        if: success()
+        run: |
+          echo '## Omni trial receipt' >> "$GITHUB_STEP_SUMMARY"
+          echo '\`\`\`json' >> "$GITHUB_STEP_SUMMARY"
+          cat receipt.json >> "$GITHUB_STEP_SUMMARY"
+          echo '\`\`\`' >> "$GITHUB_STEP_SUMMARY"
       - name: Upload measured receipt
         if: always()
         uses: actions/upload-artifact@v4
