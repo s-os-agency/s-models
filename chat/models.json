@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "purpose": "Text-model reserve; separate from Omni and Mirage vision runtime. No active deployment.",
+  "models": [
+    {
+      "id": "gemma-3-270m-it",
+      "source": "Cactus-Compute/gemma-3-270m-it",
+      "url": "https://huggingface.co/Cactus-Compute/gemma-3-270m-it",
+      "revision": "e4c21be",
+      "size_approx_mb": 500,
+      "role": "Text chat reserve",
+      "license": "gemma"
+    },
+    {
+      "id": "nejtron-1-25m-instruct",
+      "source": "Jadro-ML/Nejtron-1-25M-Instruct-GGUF",
+      "url": "https://huggingface.co/Jadro-ML/Nejtron-1-25M-Instruct-GGUF",
+      "filename": "Nejtron-1-25M-Instruct-Q4_K_M.gguf",
+      "size_approx_mb": 15.7,
+      "role": "Small English chat reserve",
+      "license": "Apache-2.0",
+      "runtime": "llama.cpp-compatible",
+      "revision": "main",
+      "revision_note": "Resolve immutable revision and checksum before runtime use."
+    }
+  ],
+  "storage": "Retrievable source references; model binaries not copied into this repository yet."
+}

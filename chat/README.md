@@ -1,0 +1,3 @@
+# S/Chat — reserve model lane
+
+Separate branch for text/chat model assets. Nothing here replaces, modifies, or activates Omni or Mirage. The two candidates are [Gemma 3 270M IT](https://huggingface.co/Cactus-Compute/gemma-3-270m-it) and [Nejtron 1 25M Instruct](https://huggingface.co/Jadro-ML/Nejtron-1-25M-Instruct-GGUF). Their source references are in `models.json`; model weights are not yet mirrored. Download only the needed variant, preserve the upstream license, and verify checksums before deploying. Gemma 500 MB is the entire upstream package, Nejtron Q4_K_M is 15.7 MB. Neither model is currently enabled by this branch.
