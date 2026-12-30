@@ -1,0 +1,21 @@
+{
+  "purpose": "Candidate UI kit for S/Models; not installed or deployed.",
+  "source_sdk": {
+    "url": "https://github.com/openai/chatkit-js",
+    "commit": "22613848a656077a408788f028c7727e38d10449",
+    "license": "Apache-2.0",
+    "asset": "openai-chatkit-js-source.zip",
+    "size_bytes": 153061,
+    "sha256": "9be404987181b1280b0fa70d8eace816829114b153f195dbdf29ce28d06f7089"
+  },
+  "custom_backend_sample": {
+    "url": "https://github.com/openai/openai-chatkit-advanced-samples/tree/763c60d7cf8cb4f7c9637771ff6b0d775c561b1a/examples/customer-support",
+    "commit": "763c60d7cf8cb4f7c9637771ff6b0d775c561b1a",
+    "license": "MIT",
+    "asset": "openai-chatkit-customer-support.zip",
+    "size_bytes": 6305106,
+    "sha256": "03e27211d43f61d71e2ffb1d1b42198856121ae90effb3a9f80362958af18b9f"
+  },
+  "status": "archived_only",
+  "notes": "Production custom backend requires an OpenAI ChatKit domainKey and ChatKit-compatible server protocol. The CDN UI is not wholly included in the open-source repository. Existing Mirage and Omni models untouched."
+}
