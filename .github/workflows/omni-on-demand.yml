@@ -1,0 +1,103 @@
+name: Omni on-demand runner challenge
+on:
+  workflow_dispatch:
+    inputs:
+      request_kind:
+        description: Synthetic pilot request (never submit confidential data)
+        required: false
+        type: choice
+        options: [smoke, arithmetic, arabic]
+        default: smoke
+  repository_dispatch:
+    types: [omni.request]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/omni-on-demand.yml']
+permissions:
+  contents: read
+concurrency:
+  group: omni-on-demand-pilot
+  cancel-in-progress: false
+jobs:
+  infer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      REQUEST_KIND: ${{ inputs.request_kind || github.event.client_payload.request_kind || 'smoke' }}
+      MODEL_URL: https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF/resolve/89b785438c8901d4635e42f50480ba5985a1bbf1/Qwen2.5-Omni-7B-Q4_K_M.gguf
+      MODEL_SHA256: 09883dff531dc56923a041c9c99c7c779e26ffde32caa83adeeb7502ec3b50fe
+      ENGINE_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13842/llama-b13842-bin-ubuntu-x64.tar.gz
+      ENGINE_SHA256: 77d2cc20229571c4cbd219449eff19c3e3cd19bb414bff5e78327c066fbe22f4
+    steps:
+      - name: Check runner capacity and start timer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,time,shutil
+          total=int(open('/proc/meminfo').readline().split()[1])*1024
+          disk=shutil.disk_usage(os.environ['RUNNER_TEMP']).free
+          print('RAM bytes:',total,'free disk bytes:',disk)
+          if total < 8_000_000_000 or disk < 6_500_000_000: raise SystemExit('Insufficient runner RAM/disk; no model download attempted')
+          json.dump({'started_at_unix':time.time(),'ram_bytes':total,'free_disk_bytes':disk,'runner':'github-hosted CPU'},open('receipt.json','w'))
+          PY
+      - name: Fetch pinned Omni GGUF and runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          curl --fail --location --retry 2 --max-time 900 -o "$RUNNER_TEMP/omni.gguf" "$MODEL_URL"
+          test "$(stat -c%s "$RUNNER_TEMP/omni.gguf")" = 4683072384
+          echo "$MODEL_SHA256  $RUNNER_TEMP/omni.gguf" | sha256sum -c -
+          curl --fail --location --retry 2 --max-time 180 -o "$RUNNER_TEMP/llama.tar.gz" "$ENGINE_URL"
+          echo "$ENGINE_SHA256  $RUNNER_TEMP/llama.tar.gz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/llama"
+          tar -xzf "$RUNNER_TEMP/llama.tar.gz" -C "$RUNNER_TEMP/llama"
+          echo "DOWNLOAD_SECONDS=$(($(date +%s)-start))" >> "$GITHUB_ENV"
+      - name: Start Omni, answer one synthetic request, shut down
+        shell: bash
+        run: |
+          set -euo pipefail
+          server=$(find "$RUNNER_TEMP/llama" -type f -name llama-server -print -quit)
+          test -n "$server"
+          export LD_LIBRARY_PATH="$(dirname "$server"):${LD_LIBRARY_PATH:-}"
+          "$server" -m "$RUNNER_TEMP/omni.gguf" --host 127.0.0.1 --port 8080 -t 4 -c 1024 -ngl 0 > "$RUNNER_TEMP/omni-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import time,json,urllib.request,os
+          start=time.monotonic()
+          ready=False
+          for i in range(240):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2) as r:
+                      health=json.load(r)
+                      if health.get('status')=='ok':
+                          ready=True
+                          break
+              except Exception: pass
+              time.sleep(1)
+          if not ready: raise RuntimeError('Omni did not become ready before deadline')
+          load_seconds=time.monotonic()-start
+          choices={'smoke':'What is artificial intelligence? Answer in one short sentence.','arithmetic':'What is 2 + 2? Answer in one word.','arabic':'مرحبا، اكتب تحية عربية قصيرة.'}
+          kind=os.environ.get('REQUEST_KIND','smoke')
+          if kind not in choices: raise ValueError('Unsupported pilot request kind')
+          body={'model':'omni','messages':[{'role':'user','content':choices[kind]}],'max_tokens':32,'temperature':0}
+          req=urllib.request.Request('http://127.0.0.1:8080/v1/chat/completions',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
+          start=time.monotonic()
+          with urllib.request.urlopen(req,timeout=300) as r: result=json.load(r)
+          inference_seconds=time.monotonic()-start
+          answer=result['choices'][0]['message']['content'].strip()
+          if not answer: raise RuntimeError('Empty response')
+          receipt=json.load(open('receipt.json'))
+          receipt.update({'status':'inference_succeeded','model':'ggml-org/Qwen2.5-Omni-7B-GGUF','revision':'89b785438c8901d4635e42f50480ba5985a1bbf1','model_bytes':4683072384,'sha256':os.environ['MODEL_SHA256'],'request_kind':kind,'synthetic_prompt':choices[kind],'answer':answer,'download_seconds':int(os.environ['DOWNLOAD_SECONDS']),'load_seconds':round(load_seconds,2),'inference_seconds':round(inference_seconds,2),'total_seconds':round(time.time()-receipt['started_at_unix'],2),'runner_shutdown':'on step exit'})
+          json.dump(receipt,open('receipt.json','w'),ensure_ascii=False,indent=2)
+          print(json.dumps(receipt,ensure_ascii=False,indent=2))
+          PY
+      - name: Upload measured receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omni-pilot-receipt
+          path: receipt.json
+          retention-days: 7
