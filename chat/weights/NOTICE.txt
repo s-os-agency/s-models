@@ -1,0 +1,8 @@
+Model: superMohammad/llama-75m-arabic-english-dpo
+Upstream revision: 6fbfe096961498291aa0c47c603bb88b5b918309
+Source: https://huggingface.co/superMohammad/llama-75m-arabic-english-dpo
+License: Apache-2.0 (upstream model card).
+Modified by conversion to GGUF Q4_0 and independently served via Mirage chat JavaScript runtime. This is an experimental bilingual conversation baseline, not a general-knowledge or arithmetic system.
+File: mirage-bilingual-q4.gguf
+Bytes: 42626656
+SHA-256: 57c57efc6e69c079d9eb3241b6323f0e2049179f086b213c9f55ba68cd7e32e8
