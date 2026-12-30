@@ -1,0 +1,2 @@
+# Omni Trial preview
+Adapts the existing assistant-ui template to inspect real synthetic runner conversations and timing receipts. New runs use the existing GitHub Action through its authenticated workflow page or authorized dispatcher; direct typed requests are intentionally not enabled in this public preview. Source receipts are public synthetic examples only. n8n relay is an inactive source export until the authorized instance is connected.
