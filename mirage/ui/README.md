@@ -1,0 +1,2 @@
+# Mirage Assistant UI
+Adapted from the upstream assistant-ui minimal template, commit e8099c301a7bf8ebcde6397d74cb76db6df3fa44 (MIT). Existing Mirage chat and vision services remain separate. The preview uses a same-origin Neon proxy for /api/chat and /api/describe. Shared Drive memory is not active until an authorized folder and runtime credentials are connected; never expose memory in this public preview. Build: corepack pnpm install --frozen-lockfile && corepack pnpm build.
