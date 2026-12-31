@@ -1,0 +1,92 @@
+{
+  "id": "s-model-benchmark-v1-text",
+  "version": "1.0",
+  "score": "100 * passed / 10, rounded integer; only score when all 10 exact model responses obtained; strict answer-format and correctness requirement (NFKC, casefold, strip boundary punctuation/diacritics). No unverified models or latency in score. Separate response metrics.",
+  "tasks": [
+    {
+      "id": "EN01",
+      "prompt": "Reply with only the word READY.",
+      "expected": [
+        "ready"
+      ]
+    },
+    {
+      "id": "MA01",
+      "prompt": "What is 7 + 5? Reply with only the number.",
+      "expected": [
+        "12"
+      ]
+    },
+    {
+      "id": "MA02",
+      "prompt": "ما ناتج ٣ + ٤؟ أجب بالرقم فقط.",
+      "expected": [
+        "7",
+        "٧"
+      ]
+    },
+    {
+      "id": "CT01",
+      "prompt": "The red box contains a pen. The blue box contains a coin. Which box contains the coin? Reply with one color only.",
+      "expected": [
+        "blue"
+      ]
+    },
+    {
+      "id": "CT02",
+      "prompt": "السيارة حمراء والباب أزرق. ما لون السيارة؟ اكتب اللون فقط.",
+      "expected": [
+        "أحمر",
+        "احمر",
+        "حمراء"
+      ]
+    },
+    {
+      "id": "AR01",
+      "prompt": "Translate the English word cat to Arabic. Reply with the Arabic word only.",
+      "expected": [
+        "قط",
+        "قطة",
+        "القط",
+        "القطة"
+      ]
+    },
+    {
+      "id": "LG01",
+      "prompt": "Which number is larger: 21 or 19? Reply with only the number.",
+      "expected": [
+        "21",
+        "٢١"
+      ]
+    },
+    {
+      "id": "FK01",
+      "prompt": "What is the capital city of Jordan? Reply with the city name only.",
+      "expected": [
+        "amman",
+        "عمان",
+        "عمّان"
+      ]
+    },
+    {
+      "id": "UN01",
+      "prompt": "Context: The box is closed. What is inside it? If not stated, reply only UNKNOWN.",
+      "expected": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "LG02",
+      "prompt": "All zorks are blue. K is a zork. What color is K? Reply with only the color.",
+      "expected": [
+        "blue"
+      ]
+    }
+  ],
+  "model_roles": {
+    "mirage": "text/vision runtime; evaluate text separately",
+    "omni": "text/audio/image/video input capabilities; evaluate common text subset when actual endpoint ready; audio/vision tasks separate",
+    "unavailable": "N/A, never zero"
+  },
+  "provenance": "S/Model Benchmarking / LII existing evidence-first framework, Library matrix.html (2026-09-04); this score is a local task-contract benchmark, not an Artificial Analysis Intelligence Index."
+}

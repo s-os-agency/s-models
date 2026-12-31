@@ -1,0 +1,8 @@
+{
+  "benchmark": "s-model-benchmark-v1-text",
+  "at": "2026-12-31T07:04:44.873713+00:00",
+  "model": "S/Omni",
+  "status": "not_verifiable",
+  "score": null,
+  "reason": "No live synchronous Omni inference endpoint; existing on-demand trials used other prompts, so not comparable to this suite."
+}

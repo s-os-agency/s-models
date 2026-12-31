@@ -1,0 +1,3 @@
+# S/Model Benchmarking — baseline v1
+
+The 10 fixed bilingual text cases give an exact contract pass score from 0–100: each case is worth 10 points. All transport outcomes, actual model identity, outputs and latency are preserved; unavailable means N/A. This is a limited internal baseline, not the AA Intelligence Index or a universal model benchmark. First baseline Mirage 0/100 exact contract, 10/10 HTTP model responses, mean 17.50 s, median 16.83 s. Omni is N/A until the same suite can run against a real endpoint. Do not mix speech/vision-specific tests with this common score or alter tokens. Repeat weekly with the same prompts and criterion; record new model version and performance difference, do not tweak the scoring to favor it.

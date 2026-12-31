@@ -1,0 +1,141 @@
+{
+  "benchmark": "S/Model Benchmarking baseline v1 (10 short fixed bilingual text cases; not AA Intelligence)",
+  "at": "2026-12-31T07:04:44.873713+00:00",
+  "model": "llama-75m-arabic-english-q4_0",
+  "status": "measured",
+  "score": 0,
+  "correct": 0,
+  "transport_success": 10,
+  "attempted": 10,
+  "results": [
+    {
+      "id": "EN01",
+      "prompt": "Reply with only the word READY.",
+      "expected": [
+        "ready"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 19.014,
+      "output": "READY is a word that is often used to describe a specific word or phrase.",
+      "pass_": false
+    },
+    {
+      "id": "MA01",
+      "prompt": "What is 7 + 5? Reply with only the number.",
+      "expected": [
+        "12"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 12.508,
+      "output": "The 7 + 5 is 7, so it is 7 + 5 = 6.",
+      "pass_": false
+    },
+    {
+      "id": "MA02",
+      "prompt": "ما ناتج ٣ + ٤؟ أجب بالرقم فقط.",
+      "expected": [
+        "7",
+        "٧"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 23.318,
+      "output": "٣ + ٥ = ٢٥",
+      "pass_": false
+    },
+    {
+      "id": "CT01",
+      "prompt": "The red box contains a pen. The blue box contains a coin. Which box contains the coin? Reply with one color only.",
+      "expected": [
+        "blue"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 22.393,
+      "output": "The red box contains the coin, which is a coin of the same color.",
+      "pass_": false
+    },
+    {
+      "id": "CT02",
+      "prompt": "السيارة حمراء والباب أزرق. ما لون السيارة؟ اكتب اللون فقط.",
+      "expected": [
+        "أحمر",
+        "احمر",
+        "حمراء"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 23.088,
+      "output": "سيارة أزرق فاتح،\nبوصلة\nبوصلة\nبوصلة\nبوصلة\nبوصلة\nبوصلة\nبوصلة\nبوص",
+      "pass_": false
+    },
+    {
+      "id": "AR01",
+      "prompt": "Translate the English word cat to Arabic. Reply with the Arabic word only.",
+      "expected": [
+        "قط",
+        "قطة",
+        "القط",
+        "القطة"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 22.676,
+      "output": "Arabic is a word that refers to a person who has been cathedral since the 16th century.",
+      "pass_": false
+    },
+    {
+      "id": "LG01",
+      "prompt": "Which number is larger: 21 or 19? Reply with only the number.",
+      "expected": [
+        "21",
+        "٢١"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 12.614,
+      "output": "The number of 21 or 19 is 21, so it is 21.",
+      "pass_": false
+    },
+    {
+      "id": "FK01",
+      "prompt": "What is the capital city of Jordan? Reply with the city name only.",
+      "expected": [
+        "amman",
+        "عمان",
+        "عمّان"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 12.434,
+      "output": "The capital city of Jordan is Jordan.",
+      "pass_": false
+    },
+    {
+      "id": "UN01",
+      "prompt": "Context: The box is closed. What is inside it? If not stated, reply only UNKNOWN.",
+      "expected": [
+        "unknown"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 14.655,
+      "output": "The box is closed.",
+      "pass_": false
+    },
+    {
+      "id": "LG02",
+      "prompt": "All zorks are blue. K is a zork. What color is K? Reply with only the color.",
+      "expected": [
+        "blue"
+      ],
+      "model": "llama-75m-arabic-english-q4_0",
+      "http": 200,
+      "seconds": 12.309,
+      "output": "K is a red color.",
+      "pass_": false
+    }
+  ]
+}
