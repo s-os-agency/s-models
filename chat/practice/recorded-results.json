@@ -1,0 +1,78 @@
+{
+  "weightsSha256": "57c57efc6e69c079d9eb3241b6323f0e2049179f086b213c9f55ba68cd7e32e8",
+  "status": "all eight nearest-example trials completed, four generic experiment rows; no reliable improvement; live unmodified",
+  "rows": [
+    {
+      "q": "Good morning! How is your day going?",
+      "penalty": "all",
+      "reply": "My morning is a gentle breeze that brings light",
+      "ms": 8298
+    },
+    {
+      "q": "Good morning! How is your day going?",
+      "penalty": "generated",
+      "reply": "My morning is a day of pure joy and happiness.",
+      "ms": 8218
+    },
+    {
+      "q": "Correct my English: She have a cat.",
+      "penalty": "all",
+      "reply": "If she has a cat, she will have a cat.\nIt is",
+      "ms": 8217
+    },
+    {
+      "q": "Correct my English: She have a cat.",
+      "penalty": "generated",
+      "reply": "If she has a cat, she will have a cat.\nHe",
+      "ms": 8236
+    },
+    {
+      "q": "How can I introduce myself in English?",
+      "penalty": "all",
+      "reply": "To introduce yourself in English, you can use the following language:",
+      "ms": 9284
+    },
+    {
+      "q": "How can I introduce myself in English?",
+      "penalty": "generated",
+      "reply": "To introduce yourself in English, you can use the following language:",
+      "ms": 8595
+    },
+    {
+      "q": "What should I say when someone thanks me?",
+      "penalty": "all",
+      "reply": "Sorry, I can help you with that. Here are some common mis",
+      "ms": 7857
+    },
+    {
+      "q": "What should I say when someone thanks me?",
+      "penalty": "generated",
+      "reply": "Sorry, I can help you with that. Here are some common mis",
+      "ms": 7947
+    },
+    {
+      "q": "Good morning! How is your day going?",
+      "mode": "baseline",
+      "reply": "Yes, it's a good day to go to the park.",
+      "ms": 4786
+    },
+    {
+      "q": "Good morning! How is your day going?",
+      "mode": "structured",
+      "reply": "My morning is a great day, and it's important to plan for the day ahead. Here are some",
+      "ms": 14223
+    },
+    {
+      "q": "Good morning! How is your day going?",
+      "mode": "structured_generation_penalty",
+      "reply": "I go to school.\nI am not in school, but I am not in school.\nI am not in",
+      "ms": 13934
+    },
+    {
+      "q": "Correct my English: She have a cat.",
+      "mode": "baseline",
+      "reply": "If she has a cat, then she has a cat.",
+      "ms": 4066
+    }
+  ]
+}

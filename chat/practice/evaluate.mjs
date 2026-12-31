@@ -1,0 +1,10 @@
+import fs from "node:fs";import os from "node:os";import path from "node:path";import {createHash} from "node:crypto";import {pathToFileURL,fileURLToPath} from "node:url";import {nearestExample} from './english-practice.mjs';
+const b=fs.readFileSync(process.argv[2]);if(createHash('sha256').update(b).digest('hex')!=='57c57efc6e69c079d9eb3241b6323f0e2049179f086b213c9f55ba68cd7e32e8')throw Error('checksum mismatch');
+const source=fs.readFileSync(new URL('../runtime/index.mjs',import.meta.url),'utf8'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'mirage-context-'));
+try {
+const experimental=source.replace("function run(m,prompt,maxNew){","function run(m,prompt,maxNew,examples=[],penalty='all'){").replace("ids=[1,8192,...tok.enc(prompt),8193]","ids=[1,...examples.flatMap(e=>[8192,...tok.enc(e[0]),8193,...tok.enc(e[1]),2]),8192,...tok.enc(prompt),8193]").replace("new Set([...ids,...gen])","new Set(penalty==='generated'?gen:[...ids,...gen])");
+if(!experimental.includes("examples.flatMap"))throw Error('unexpected baseline revision');const fn=path.join(dir,'runtime.mjs');fs.writeFileSync(fn,experimental);const {parseGGUF,tokenizer,run}=await import(pathToFileURL(fn));const p=parseGGUF(b),m={T:p.T,tok:tokenizer(p.meta)};
+const generic=[['Hello! How are you?','I am doing well, thanks. How are you?'],['Correct my English: I goes to school.','Say: I go to school. Use go with I.']];
+const prompts=['Good morning! How is your day going?','Correct my English: She have a cat.','How can I introduce myself in English?','What should I say when someone thanks me?'];
+for(const q of prompts){const n=nearestExample(q);for(const [mode,e,penalty,max] of [['baseline',[],'all',24],['structured',generic,'all',24],['structured_generation_penalty',generic,'generated',24],['nearest',[[n.user,n.assistant]],'all',16],['nearest_generated',[[n.user,n.assistant]],'generated',16]]){let t=Date.now();console.log(JSON.stringify({q,mode,reply:run(m,q,max,e,penalty),ms:Date.now()-t}));}}
+} finally {fs.rmSync(dir,{recursive:true,force:true})}
