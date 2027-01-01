@@ -178,6 +178,61 @@
       "runtime_package": "../runtime/README.md",
       "model_lock": "omni-model.lock.json",
       "weights_release": "https://github.com/s-os-agency/s-agent-passport/releases/tag/qwen2.5-omni-7b-ae9e169-weights-v1"
+    },
+    {
+      "asset_id": "hf-deepseek-v4-1-flash-1214",
+      "model_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "primary_capability": "fast agentic coding, parallel tool calling and multimodal app building",
+      "model_class": "image-text-to-text",
+      "agent_fit": "Builder88 default build/discuss/goal engine, fast edits and parallel workflow tool calls",
+      "allowed_use": "Builder88 app generation and owner-authorized text/image requests through server-only API keys",
+      "risk_level": "medium",
+      "owner_control": "required",
+      "approval_status": "approved",
+      "passport_requirement": "required",
+      "activation_status": "registry_only",
+      "supabase_mirror": "not_applied",
+      "model_passport": "S-MODEL-002",
+      "passport_record": "models/S-MODEL-002.json",
+      "license": "MIT",
+      "api_routing": {
+        "official_api_model": "deepseek-flash",
+        "official_base_url": "https://api.deepseek.com",
+        "together_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "credential_env_names": [
+          "DEEPSEEK_API_KEY",
+          "TOGETHER_API_KEY"
+        ]
+      }
+    },
+    {
+      "asset_id": "hf-kimi-k3-1-pro",
+      "model_repo": "moonshotai/Kimi-K3.1-Pro",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "primary_capability": "long-horizon agentic coding, frontend design matching and 3D/CAD generation",
+      "model_class": "image-text-to-text",
+      "agent_fit": "Builder88 pro/heavy /goal lane, reference-image styling, Motion Sites and fallback engine",
+      "allowed_use": "Builder88 pro-tier generation and owner-authorized escalation through server-only API keys",
+      "risk_level": "medium",
+      "owner_control": "required",
+      "approval_status": "approved",
+      "passport_requirement": "required",
+      "activation_status": "registry_only",
+      "supabase_mirror": "not_applied",
+      "model_passport": "S-MODEL-003",
+      "passport_record": "models/S-MODEL-003.json",
+      "license": "Kimi K3.1 Pro License (custom open-weight)",
+      "api_routing": {
+        "official_api_model": "kimi-k3.1-pro",
+        "official_base_url": "https://api.moonshot.ai/v1",
+        "together_model": "moonshotai/Kimi-K3.1-Pro",
+        "credential_env_names": [
+          "MOONSHOT_API_KEY",
+          "KIMI_API_KEY",
+          "TOGETHER_API_KEY"
+        ]
+      }
     }
   ]
 }

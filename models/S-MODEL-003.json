@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "passport_type": "Model Passport",
+  "s_model_passport": "S-MODEL-003",
+  "display_name": "Kimi K3.1 Pro",
+  "provider": "Moonshot AI",
+  "subject_kind": "model",
+  "status": "documented",
+  "native_identity": {
+    "huggingface_repo": "moonshotai/Kimi-K3.1-Pro",
+    "huggingface_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+    "official_api_model_slug": "kimi-k3.1-pro",
+    "official_api_base_url": "https://api.moonshot.ai/v1",
+    "together_model_slug": "moonshotai/Kimi-K3.1-Pro",
+    "license": "Kimi K3.1 Pro License (custom open-weight license; not MIT)",
+    "context_window_tokens": 1048576,
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_effort_values": [
+      "low",
+      "high",
+      "max"
+    ],
+    "reasoning_default_upstream": "max"
+  },
+  "created_at": "2027-01-02",
+  "last_verified_at": "2027-01-02",
+  "created_by": "S/",
+  "builder88_role": {
+    "lane": "pro_and_escalation",
+    "modes": [
+      "build",
+      "discuss",
+      "goal"
+    ],
+    "use_for": "Heavy /goal builds, frontend design matching, 3D/Motion Sites work, and automatic backup when DeepSeek Flash is unavailable",
+    "reasoning_policy": "low for discuss, high for builds and /goal; explicitly set reasoning_effort because upstream default max is slow and costly",
+    "pricing_reference_usd_per_1m_tokens": {
+      "official_input": 2.0,
+      "official_cached_input": 0.2,
+      "official_output": 10.0,
+      "notes": "Requires a successful top-up on platform.kimi.ai to unlock API access. Verify current pricing before production launch."
+    },
+    "credential_env_names": [
+      "MOONSHOT_API_KEY",
+      "KIMI_API_KEY",
+      "TOGETHER_API_KEY"
+    ]
+  },
+  "evidence_refs": [
+    "https://huggingface.co/moonshotai/Kimi-K3.1-Pro (model card, 2.8T MoE / 104B active, context length, reasoning_content pass-back rule, inspected 2027-01-02)",
+    "https://platform.kimi.ai/docs/guide/use-reasoning-effort (official reasoning_effort low/high/max and https://api.moonshot.ai/v1/chat/completions endpoint, inspected 2027-01-02)"
+  ],
+  "integration_preservation_rule": "Overlay only. Preserve all Moonshot AI and Hugging Face native identifiers, endpoints, authentication relationships, and existing integrations exactly as they are. Never store API keys in passport or registry files.",
+  "authority": {
+    "grants_agent_permissions": false,
+    "grants_runtime_permissions": false,
+    "grants_financial_permissions": false,
+    "replaces_provider_identity": false
+  },
+  "verification_notes": [
+    "Model identity, license name, context length and official reasoning_effort API parameters were verified against the live Hugging Face model card and official Kimi platform docs on 2027-01-02.",
+    "Kimi K3.1 Pro always reasons and defaults to reasoning_effort=max upstream, so callers must set reasoning_effort explicitly. Multi-turn calls may require prior reasoning_content; callers without stored reasoning should retry single-turn with current app state.",
+    "Transport logic was exercised against a local mock SSE server on 2027-01-02; live paid Moonshot inference has NOT been executed from this repository because no owner API key is stored here."
+  ]
+}

@@ -27,6 +27,26 @@ Use the [runtime guide](s-agency/model-assets/runtime/README.md) for the existin
 
 The model loads and runs independently on its host. Existing remote client authentication applies only to requests sent through the gateway.
 
+
+## Builder88 engines (S-MODEL-002 and S-MODEL-003)
+
+Two open-weight Hugging Face models are registered as Builder88's default and pro engines. They run through their official OpenAI-compatible APIs (or Together AI) — they do **not** use the local Qwen2.5-Omni weights or GPU host.
+
+| Passport | Model on Hugging Face | Role in Builder88 | License | Official API model slug |
+|---|---|---|---|---|
+| [S-MODEL-002](models/S-MODEL-002.json) | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | Default engine (Build, Discuss, Goal) | MIT | `deepseek-flash` |
+| [S-MODEL-003](models/S-MODEL-003.json) | [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) | Pro/heavy-build lane and automatic backup | Kimi K3.1 Pro License | `kimi-k3.1-pro` |
+
+- Model entries are also recorded in `s-agency/model-assets/registry/model-assets.v0.1.json` (`registry_only` until owner API secrets are deployed and verified live).
+- Standalone Node 20+ client: `model-lab/builder-engines.mjs` (`runBuilderEngine`, `configuredBuilderEngines`).
+- Credentials are supplied at runtime via `DEEPSEEK_API_KEY` and `MOONSHOT_API_KEY` (or `KIMI_API_KEY`), or one `TOGETHER_API_KEY` for both. **Never commit API keys to this repository.**
+
+```js
+import { runBuilderEngine } from "./model-lab/builder-engines.mjs";
+const r = await runBuilderEngine({ engine: "deepseek-flash", mode: "discuss", prompt: "Suggest a homepage layout." });
+console.log(r.model, r.content);
+```
+
 ## License
 
 S/Agency project code: [S/License 1.0](LICENSE). Third-party components retain their own licenses. The upstream [Qwen model](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/tree/ae9e1690543ffd5c0221dc27f79834d0294cba00) is distributed under Apache-2.0.

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "passport_type": "Model Passport",
+  "s_model_passport": "S-MODEL-002",
+  "display_name": "DeepSeek V4.1 Flash 1214",
+  "provider": "DeepSeek",
+  "subject_kind": "model",
+  "status": "documented",
+  "native_identity": {
+    "huggingface_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "huggingface_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "official_api_model_slug": "deepseek-flash",
+    "official_api_base_url": "https://api.deepseek.com",
+    "together_model_slug": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "license": "MIT",
+    "context_window_tokens": 1048576,
+    "max_output_tokens": 393216,
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ]
+  },
+  "created_at": "2027-01-02",
+  "last_verified_at": "2027-01-02",
+  "created_by": "S/",
+  "builder88_role": {
+    "lane": "default_engine",
+    "modes": [
+      "build",
+      "discuss",
+      "goal"
+    ],
+    "reasoning_policy": "non-thinking for discuss, low effort for small fixes/edits, high effort for new apps and /goal planning; never max by default",
+    "pricing_reference_usd_per_1m_tokens": {
+      "official_off_peak_input": 0.15,
+      "official_off_peak_output": 0.6,
+      "official_peak_input": 0.3,
+      "official_peak_output": 1.2,
+      "cache_hit_input": 0.003,
+      "notes": "Off-peak is 17h/day plus weekends (peak hours 01:00-04:00 and 06:00-10:00 UTC Mon-Fri). Verify current pricing before production launch."
+    },
+    "credential_env_names": [
+      "DEEPSEEK_API_KEY",
+      "TOGETHER_API_KEY"
+    ]
+  },
+  "evidence_refs": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 (model card and MIT license, inspected 2027-01-02)",
+    "https://api-docs.deepseek.com/api/create-chat-completion/ (deepseek-flash model slug, thinking toggle, reasoning_effort, max_tokens 1-393216, inspected 2027-01-02)",
+    "https://api-docs.deepseek.com/quick_start/pricing (official deepseek-flash pricing and peak/off-peak windows, inspected 2027-01-02)"
+  ],
+  "integration_preservation_rule": "Overlay only. Preserve all DeepSeek and Hugging Face native identifiers, endpoints, authentication relationships, and existing integrations exactly as they are. Never store API keys in passport or registry files.",
+  "authority": {
+    "grants_agent_permissions": false,
+    "grants_runtime_permissions": false,
+    "grants_financial_permissions": false,
+    "replaces_provider_identity": false
+  },
+  "verification_notes": [
+    "Model identity, MIT license, image input support, context length and API parameter contract were verified against the live Hugging Face model card and official DeepSeek API docs on 2027-01-02.",
+    "Transport logic in model-lab/builder-engines.mjs and the Builder88 /api/generate router were exercised against a local mock SSE server on 2027-01-02; live paid DeepSeek inference has NOT been executed from this repository because no owner API key is stored here.",
+    "Activation in Builder88 production requires the owner to add DEEPSEEK_API_KEY (or TOGETHER_API_KEY) as a server-side secret and publish."
+  ]
+}

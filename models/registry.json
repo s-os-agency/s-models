@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "registry": "Model Passport Registry",
   "number_format": "S-MODEL-NNN",
-  "last_issued_sequence": 1,
+  "last_issued_sequence": 3,
   "records": [
     {
       "s_model_passport": "S-MODEL-001",
@@ -10,6 +10,20 @@
       "provider": "Perplexity",
       "status": "documented",
       "record_path": "models/S-MODEL-001.json"
+    },
+    {
+      "s_model_passport": "S-MODEL-002",
+      "display_name": "DeepSeek V4.1 Flash 1214",
+      "provider": "DeepSeek",
+      "status": "documented",
+      "record_path": "models/S-MODEL-002.json"
+    },
+    {
+      "s_model_passport": "S-MODEL-003",
+      "display_name": "Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "status": "documented",
+      "record_path": "models/S-MODEL-003.json"
     }
   ]
 }
