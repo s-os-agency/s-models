@@ -1,5 +1,8 @@
 # S/Omni
 
+[MotionSites showcase (HTML)](./showcase.html) — interactive repository front door.
+
+
 **Shared multimodal intelligence for S/Agency.**
 
 S/Omni packages one pinned Qwen2.5-Omni model and a local inference service so existing products can reuse the same model rather than installing separate copies.
